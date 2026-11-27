@@ -17,6 +17,14 @@ CHROMA_PATH = os.path.abspath(os.path.join(BASE_DIR, "../chroma_db"))
 DATA_PATH = os.path.abspath(os.path.join(BASE_DIR, "../pdf"))
 RETRIEVAL_K = 5
 
+class LegalChunk(BaseModel):
+    source: str
+    law: str
+    page: str
+    article: str
+    raw_text: str
+    distance: float | None = None
+    distance_origin: str | None = None
 
 def load_documents():
     document_loader = PyPDFDirectoryLoader(DATA_PATH)
@@ -215,11 +223,15 @@ def query_rag(query_text: str, db: Chroma):
     source_cache = {}
     expanded_chunks = {}
     source_list = []
+    retrieved_distances = {}
+    context_distances = {}
 
     for doc, score in results:
         meta = doc.metadata
         source = meta.get("source")
         chunk_number = meta.get("chunk_number")
+        hit_key = (source, chunk_number)
+        retrieved_distances[(source, chunk_number)] = float(score)
 
         source_list.append({
             "sid": meta.get("section_id", "N/A"),
@@ -263,6 +275,15 @@ def query_rag(query_text: str, db: Chroma):
         for item in source_docs[start_index:end_index]:
             metadata = item["metadata"]
 
+            context_key = (
+                metadata.get("source"),
+                metadata.get("chunk_number"))
+
+            previous_distance = context_distances.get(context_key)
+
+            if previous_distance is None or float(score) < previous_distance:
+                context_distances[context_key] = float(score)
+
             key = (
                 metadata.get("source"),
                 metadata.get("chunk_number"),
@@ -293,7 +314,22 @@ def query_rag(query_text: str, db: Chroma):
         formatted_context += (f"{header}\n{content}\n\n---\n\n")
         chunks += (f"[{src} - {sid} - Chunk {chunk_number}]: {content}\n\n")
 
-    return formatted_context, source_list, chunks
+        chunk_key = (meta.get("source"), meta.get("chunk_number"))
+
+        distance = retrieved_distances.get(chunk_key)
+        distance_origin = "direct" if distance is not None else None
+
+        if distance is None:
+            distance = context_distances.get(chunk_key)
+
+            if distance is not None:
+                distance_origin = "context_parent"
+
+        legal_chunk = LegalChunk(
+            source = src, law=law, page=page,article=sid,raw_text=content,
+            distance=distance, distance_origin=distance_origin)
+
+    return formatted_context, source_list, chunks, legal_chunk
 
 
 def build_rag():
@@ -316,7 +352,8 @@ def ask_question(question: str):
         persist_directory=CHROMA_PATH,
         embedding_function=get_embedding_function()
     )
-    formatted_context, source_list, chunks = query_rag(question, db)
+    formatted_context, source_list, chunks, legal_chunk = query_rag(question, db)
+    print(legal_chunk)
 
     PROMPT_TEMPLATE = """
         Te egy tűpontos jogi asszisztens vagy. KIZÁRÓLAG a megadott kontextus alapján válaszolj.
