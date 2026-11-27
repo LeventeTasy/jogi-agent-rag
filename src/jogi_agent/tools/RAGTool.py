@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import Type
 from pydantic import BaseModel, Field, PrivateAttr
 from crewai.tools import BaseTool
@@ -20,13 +21,21 @@ class RagTool(BaseTool):
     args_schema: Type[BaseModel] = JogiKeresoInput
     _db: Chroma = PrivateAttr()
 
+    def find_project_root(self):
+        current = Path(__file__).resolve()
+
+        for parent in current.parents:
+            if (parent / "chroma_db").exists():
+                return parent
+
+        raise FileNotFoundError("chroma_db nem található")
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         #build_rag()
 
         # Elérési út, embeddings beállítása
-        db_path = os.path.abspath(os.path.join(os.getcwd(), "chroma_db"))
+        db_path = str(self.find_project_root() / "chroma_db")
         embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
         # Mentés a belső _db változóba

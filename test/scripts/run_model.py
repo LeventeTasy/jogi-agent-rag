@@ -18,7 +18,7 @@ MODEL_IS_AGENT = True # True -> AGENT | False -> RAG
 PATH = BASE_DIR.parent / "datasets" / "jogikerdesek.csv"
 
 if MODEL_IS_AGENT:
-    SAVE_PATH = BASE_DIR.parent / "results" / "csv" / "100_5_base--verifier.csv"
+    SAVE_PATH = BASE_DIR.parent / "results" / "csv" / "jogikerdesek.csv"
 else:
     SAVE_PATH = BASE_DIR.parent / "results" / "answered_questions_rag.csv"
 
@@ -30,12 +30,10 @@ AGENT_COLUMNS = [
     "Q_chunk",
     "A_chunk",
     "Valasz",
+    "Valasz_Agent"
     "Faithfulness",
-    "Faithfulness_Reason",
     "Answer_Relevancy",
-    "Answer_Relevancy_Reason",
     "Context_Relevancy",
-    "Context_Relevancy_Reason",
     "Verifier_Agent_Runs",
     "Runtime",
     "Question_ID",
@@ -67,10 +65,9 @@ else:
 
 text_columns = [
     "Valasz",
+    "Valasz_Agent",
     "A_chunk",
     "Q_chunk",
-    "Faithfulness_Reason",
-    "Answer_Relevancy_Reason",
     "Question_ID",
     "Timestamp"
 ]
@@ -150,7 +147,7 @@ for index, row in df.iterrows():
 
     uj_valasz = f"Sikeresen generált válasz a(z) {index}. sorhoz!"
 
-    df.at[index, 'Valasz'] = answer
+    df.at[index, 'Valasz_Agent'] = answer
     df.at[index, 'A_chunk'] = a_chunk_string
     df.at[index, 'Runtime'] = elapsed_time
     df.at[index, "Timestamp"] = timestamp

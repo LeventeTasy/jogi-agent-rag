@@ -8,6 +8,8 @@ from langchain_core.documents import Document
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_google_genai import ChatGoogleGenerativeAI
+from pydantic import BaseModel
+from typing import List
 
 # Setup
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
