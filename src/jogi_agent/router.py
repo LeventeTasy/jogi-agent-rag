@@ -158,8 +158,21 @@ class RouterFlow(Flow):
     def get_question_id(self):
         return self.state["question_id"]
 
-    def get_chunks(self):
-        return self.state["chunks"]
+    def get_chunks(self, pretty_print: bool = False):
+        chunks = self.state["chunks"]
+
+        if not pretty_print:
+            return chunks
+
+        lines = []
+        for question in chunks.sub_questions:
+            for chunk in question.results:
+                lines.append(f"Törvény: {chunk.law}")
+                lines.append("")
+                lines.append(chunk.raw_text.strip() if chunk.raw_text else "(Nincs szöveges tartalom)")
+                lines.append("-" * 60)
+        return "\n".join(lines)
+
 
     def get_verifier_counter(self):
         return self.state["verifier_counter"]
