@@ -31,39 +31,78 @@ jogi_strategiai_tervezes_feladat:
     - Egy számozott lista, amely KIZÁRÓLAG az optimalizált rész-kérdéseket tartalmazza egymás után, magyarázó szöveg nélkül (pl. "1. [Rész-kérdés a Ptk-hoz] \n 2. [Rész-kérdés a GDPR-hoz]").
   agent: jogi_strategist
 
+
 jogi_kutatasi_feladat:
   description: >
       Kaptál egy listát az optimalizált rész-kérdésekkel vagy kulcsszavakkal a Jogi Stratégától.
 
-      - KÖTELEZŐ ITERATÍV UTASÍTÁS: Menj végig a kapott rész-kérdések listáján egyenként! A "Jogi adatbázis" toolt 
-      - MINDEN EGYES RÉSZ-KÉRDÉSRE KÜLÖN-KÜLÖN, egymás után hívd meg! Ne feltétlenül elégedj meg egyetlen kereséssel! 
-      - Futtasd le a toolt az első al-kérdésre, majd a másodikra, és így tovább, hogy minden érintett jogterületet (pl. Ptk., GDPR, Mt.) külön feltérképezz.
-      - Az összes lefutott keresés eredményét gyűjtsd össze, és változtatás nélkül, karakterre pontosan másold át a megadott JSON formátumba a háttér-ellenőrzéshez.
+      KÖTELEZŐ ITERATÍV UTASÍTÁS:
+
+      - Menj végig a kapott rész-kérdések listáján egyenként!
+      - A "Jogi adatbázis" toolt MINDEN EGYES RÉSZ-KÉRDÉSRE KÜLÖN-KÜLÖN hívd meg!
+      - Ne elégedj meg egyetlen kereséssel, és ne vond össze a különböző rész-kérdéseket!
+      - Az első rész-kérdés keresését követően folytasd a másodikkal, harmadikkal és így tovább.
+      - Minden keresési eredményt gyűjts össze, megőrizve, hogy melyik rész-kérdéshez tartozik.
+
+      A keresési találatok kezelése:
+
+      - A forrásfájl nevét, a törvény megnevezését, az oldalszámot, a cikk vagy szakasz azonosítóját, a teljes szövegblokkot és a távolságértéket pontosan őrizd meg.
+      - A raw_text mezőt karakterpontosan, változtatás nélkül add tovább.
+      - Ne foglald össze, ne parafrazáld és ne módosítsd a kinyert jogszabályi szöveget.
+      - Ebben a fázisban ne válassz ki konkrét jogszabályi idézeteket, és ne végezz részletes Statute Grounding elemzést.
+
+      Minden rész-kérdéshez külön ResearchSubquestion objektumot hozz létre, amely tartalmazza az eredeti kérdést, annak sorszámát és a hozzá tartozó RagChunk találatokat.
 
   expected_output: >
-      Egy érvényes, tiszta JSON lista (markdown kódblokk és magyarázó szöveg nélkül), amely KÜLÖNÁLLÓ fejezetekre van bontva az 1., 2., 3. és 4. rész-kérdés szerint. 
-      Minden egyes rész-kérdéshez TARTOZNIA KELL legalább egy egyedi, külön lefutott keresési eredménynek!:
-      [
-        {{
-          "source": "A forrásfájl neve",
-          "law": "A törvény pontos megnevezése",
-          "page": "Az oldalszám",
-          "article": "A szakasz vagy cikk azonosítója",
-          "raw_text": "A teljes kinyert szövegblokk",
-          "distance": "A vektoros távolság pontszáma"
-        }}
-      ]
+      Egy LegalResearchOutput típusú strukturált kutatási eredmény.
+      A kimenet tartalmazza az összes vizsgált rész-kérdést az eredeti sorrendben, valamint minden egyes rész-kérdéshez az önálló keresési eredményeket.
+      Minden találat tartalmazza az eredeti forrásmetaadatokat és a teljes, változatlanul megőrzött nyers szövegblokkot.
+      A kutatás minden rész-kérdésre kiterjed, és az eredményeket a megfelelő rész-kérdéshez rendeli.
+      Minden találatnál köteles megőrizni a RAG Tool Chunk azonosítóját.
+
   agent: jogi_researcher
+
+
 
 jogszabalyi_megalapozottsag_feladat:
   description: >
-    Elemezze a kutató ágens által átadott JSON listát. Hajtson végre mikroszintű szövegelemzést (Statute Grounding): 
-    azonosítsa a pontos bekezdéseket, alpontokat, és válassza ki azt a konkrét, szó szerinti mondatot, amely közvetlenül megválaszolja a kérdést. 
-    Szűrje ki a releváns cikkeken belüli felesleges bekezdéseket vagy irreleváns utalásokat.
+      Elemezd a jogi kutató ágens által előállított strukturált kutatási eredményeket.
+      A feladatod a mikroszintű jogszabályi szövegelemzés (Statute Grounding).
+
+      KÖTELEZŐ ELEMZÉSI SZABÁLYOK:
+
+      1. Haladj végig minden rész-kérdéshez tartozó kutatási találaton külön-külön.
+      2. Azonosítsd a raw_text mezőkön belül azokat a konkrét jogszabályi mondatokat, amelyek közvetlenül és érdemben megválaszolják az adott rész-kérdést.
+      3. A quote mező kizárólag a raw_text mezőből szó szerint átvett, releváns jogszabályi mondatokat tartalmazhat.
+      4. NE parafrazálj, NE foglalj össze és NE módosíts egyetlen kiválasztott idézetet sem!
+      5. Pontosítsd az article mezőt a lehető legmélyebb jogszabályi szintig, beleértve a megfelelő bekezdést és alpontot, amennyiben ezek a rendelkezésre álló szövegből egyértelműen azonosíthatók.
+
+      Példák:
+      - 88. cikk (1) bekezdés
+      - 6:62. § (1) bekezdés
+      - 5. § (2) bekezdés a) pont
+
+      6. A raw_text mező teljes tartalma minden esetben változatlanul maradjon meg, akkor is, ha annak csak egyetlen mondatát használod fel idézetként.
+      7. A source, law, page és distance mezők eredeti értékeit őrizd meg.
+      8. Ne találj ki jogszabályi idézeteket, bekezdéseket vagy hivatkozásokat. Csak a rendelkezésre álló forrásszöveg alapján dolgozz.
+      9. Ha egy találat nem releváns, ne vedd fel a validált eredmények közé.
+      10. Ha egy rész-kérdéshez nem található elegendő jogszabályi alátámasztás, ezt az insufficient_evidence státusszal jelezd.
+      11. Őrizd meg az eredeti rész-kérdések sorszámát és szövegét, hogy a validált találatok később is visszakapcsolhatók legyenek az eredeti kutatási feladathoz.
+
   expected_output: >
-    Egy finomított, validált JSON lista, ahol a "quote" mező kizárólag a releváns, hitelesített jogszabályi mondatokat tartalmazza, 
-    valamint az "article" mező kiegészül a pontos bekezdésszámmal (pl. 88. cikk (1) bekezdés). Viszont a "raw_text" teljes mértékben, módosítatlanul megmarad.
-  agent: jogi_researcher
+      Egy LegalGroundingOutput típusú strukturált, jogszabályilag validált eredmény.
+
+      Minden rész-kérdéshez tartozzon egy GroundedSubquestion objektum, amely tartalmazza:
+      - Az eredeti rész-kérdés sorszámát és szövegét.
+      - A jogszabályi megalapozottság státuszát.
+      - A hozzá tartozó releváns, validált forrástalálatokat.
+      - Az előző ágenstől kapott RAG Tool Chunk azonosítóját.
+
+      Minden validált forrástalálat tartalmazza a szó szerinti jogszabályi idézeteket, a pontosított jogszabályi hivatkozást, valamint az eredeti forrásmetaadatokat és a teljes, változatlan raw_text mezőt.
+      Kizárólag ténylegesen alátámasztható jogszabályi rendelkezéseket emelj át a validált találatok közé.
+
+  agent: jogi_grounding_verifier
+
 
 jogi_tanacsadoi_feladat:
   description: >
@@ -96,7 +135,7 @@ jogi_tanacsadoi_feladat:
     Kérlek, hogy itt a lényeget emeld ki félkövér stílusban, csak 1-2 szót mondatonként.]
     
     A formázás során kódblokk (```) jelölések használata a teljes szövegre tilos!
-  agent: jogi_researcher
+  agent: jogi_advisor
 
 jogszabalyi_ellenőzési_feladat:
   description: >

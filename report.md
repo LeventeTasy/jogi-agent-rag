@@ -1,20 +1,19 @@
-# JOGI SZAKVÉLEMÉNY: milyen feltetelei vannak a 25 even aluliak adokedvezmenyenek?
+# JOGI SZAKVÉLEMÉNY: szantofold.pdf
 
 ### RÖVID VÁLASZ
-**Jogosultak.** A kedvezmény a 25. életév betöltésének hónapjáig vehető igénybe az összevont adóalapba tartozó meghatározott jövedelmek után.
+**Feltételesen kötelező.** Az elővásárlási jog gyakorlása és a szerződés érvényesülése a Polgári Törvénykönyv (Ptk.) szerinti ajánlatközlési kötelezettség teljesítésén alapul.
 
 ### JOGI INDOKOLÁS
-A 25 év alatti fiatalok kedvezményére való jogosultság alapvető feltétele, hogy a magánszemély a **25. életévét** még nem töltötte be. A Szja tv. 29/F. § (3) bekezdése értelmében jogosultsági hónapként azok a hónapok vehetők figyelembe, amelyekben a fiatal a 25. életévét még nem töltötte be, az utolsó ilyen hónap a **25. életév** betöltésének hónapja.
+A szántóföld értékesítése során az elővásárlási jog érvényesítése **szigorú szabályokhoz** kötött. A tulajdonos harmadik féltől érkező vételi ajánlat esetén **köteles** az ajánlatot annak teljes terjedelemben történő közlésével az elővásárlásra jogosult tudomására hozni (Ptk. 6:222. § (1) bek.).
 
-A kedvezmény az összevont adóalapba tartozó jövedelmekre alkalmazható, melyek körét a törvény tételesen felsorolja. Ide tartozik a törvény szerinti **bérnek minősülő** jövedelem, valamint az egyéb, nem önálló tevékenységből származó jövedelem, kivéve a munkaviszony megszüntetésekor kapott végkielégítés törvényi mértéket meghaladó részét. Ezen felül érvényesíthető a kedvezmény az **önálló tevékenységből** származó meghatározott jövedelmekre is, úgymint az egyéni vállalkozói kivét, az átalányban megállapított jövedelem, a mezőgazdasági őstermelői jövedelem, valamint a képviselői és könyvvizsgálói díjazás, illetve az egyéb, díjazás ellenében végzett munkavégzésre irányuló szerződésekből származó jövedelem. Az önálló tevékenységből származó jövedelem kedvezménye adóévenként **maximált összegű**, a jogosultsági hónapok száma és a tárgyévet megelőző év július havi nemzetgazdasági bruttó átlagkereset szorzata.
+Az ajánlati kötöttség tekintetében a jogalkotó előírja, hogy az eladó az ajánlatot nem határozhatja meg a szerződés általános szabályainál **rövidebb időtartamban** (Ptk. 6:222. § (2) bek.). Amennyiben a jogosult az ajánlati kötöttség ideje alatt elfogadó nyilatkozatot tesz, a szerződés a felek között **automatikusan létrejön** (Ptk. 6:222. § (4) bek.).
 
-A kedvezmény érvényesítése a kifizető oldalán **automata** folyamat. A kifizető a fiatal adóelőleg-alapját jogosultsági hónaponként csökkenti, kivéve, ha a fiatal kifejezetten kéri a kedvezmény érvényesítésének részbeni vagy egészbeni **mellőzését**. Az állampolgársági feltétel alapján a kedvezmény az EGT-államok és a Magyarországgal határos, nem EGT-államok állampolgára számára **elérhető**.
+Abban az esetben, ha a jogosult nem nyilatkozik a megadott időn belül, a tulajdonos **jogosulttá válik** a dolog értékesítésére az eredeti ajánlatnak megfelelő, vagy az eladó számára **kedvezőbb feltételekkel** (Ptk. 6:222. § (3) bek.). Több azonos rangsorú jogosult esetén a tulajdonos **tájékoztatási kötelezettséggel** tartozik, biztosítva a nyilatkozat visszavonásának lehetőségét a törvényben meghatározott határidőn belül (Ptk. 6:222. § (5) bek.).
 
-### JOGSZABÁLYI HIVATKOZÁSOK - 
-**1995. évi CXVII. törvény a személyi jövedelemadóról** [29/F. § (1), (2), (3), (6)]
-**1995. évi CXVII. törvény a személyi jövedelemadóról** [48. § (3d), (4a)]
+### JOGSZABÁLYI HIVATKOZÁSOK
+* **Polgári Törvénykönyv (Ptk.)**: 6:222. § (1), (2), (3), (4) és (5) bekezdés; 5:81. § (1) és (4) bekezdés.
 
 ### KOCKÁZATI TÉNYEZŐK ÉS KIVÉTELEK
-**Jövedelmi limit.** Az önálló tevékenységből származó jövedelmekre vonatkozó kedvezmény összege **felső korláthoz** kötött. 
-**Végkielégítés kivétel.** A munkaviszony megszüntetésére kapott végkielégítés törvényben előírt mértéket **meghaladó része** nem minősül kedvezményezett jövedelemnek. 
-**Nyilatkozati kötelezettség.** A fiatalnak nyilatkozatot kell tennie a kedvezmény mellőzéséről, amennyiben az adóév egészére vetített befizetési különbözet várhatóan **meghaladja** a 10 ezer forintot, elkerülendő az adóév végi fizetési kötelezettséget.
+* **Rendkívüli körülmény**: Nem terheli a tulajdonost az ajánlatközlési kötelezettség, ha annak teljesítése a jogosult tartózkodási helye vagy más **elháríthatatlan körülmény** miatt rendkívüli nehézséggel járna (Ptk. 6:222. § (1) bek.).
+* **Jóhiszeműség**: Ingatlan-nyilvántartáson kívüli résztulajdonosok esetén a közlési kötelezettség elmulasztása nem érinti a **jóhiszemű szerzőt** (Ptk. 5:81. § (2) bek.).
+* **Rangsor-elsőbbség**: A külön jogszabályban biztosított elővásárlási jog **megelőzi** a Ptk. alapján fennálló tulajdonostársi elővásárlási jogot (Ptk. 5:81. § (4) bek.).

@@ -49,6 +49,6 @@ class RagTool(BaseTool):
 
     def _run(self, query: str) -> str:
         print("Tool started")
-        formatted_context, source_list, chunks = query_rag(query, self._db)
+        formatted_context, source_list, chunks, legal_chunk = query_rag(query, self._db)
 
         return formatted_context

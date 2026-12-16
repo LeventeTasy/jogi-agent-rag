@@ -5,7 +5,7 @@ from crewai.flow import human_feedback
 from crewai.flow.flow import Flow, listen, start, router, and_, or_
 from dotenv import load_dotenv
 from pathlib import Path
-from .crew import JogiAgent
+from .crew import JogiAgent, LegalResearchOutput
 from jogi_agent.utils import get_config, initialize_firebase
 import re
 import uuid
@@ -99,112 +99,29 @@ class JogiFlow(Flow):
         self.run_metrics(crew_result)
 
         self.state["agent1_output"] = tervezo_feladat.output.raw
-        self.state["rag_chunks"] = rag_task.output.raw
-        self.state["cleaned_rag_chunks"] = megalapozottsag_task.output.raw
+        self.state["rag_chunks"] = rag_task.output.pydantic
+        self.state["cleaned_rag_chunks"] = megalapozottsag_task.output.pydantic
         self.state["final_answer"] = advisor_task.output.raw
         self.state["verifier_feedback"] = verifier_task.output.raw
         self.state["verifier_counter"] += 1
 
-    def get_chunks(self):
-        flow_output_string = (self.state.get("cleaned_rag_chunks") or self.state.get("rag_chunks"))
+    def get_chunks(self, pretty_print: bool = False):
+        chunks: LegalResearchOutput = self.state["rag_chunks"]
 
-        if not flow_output_string:
-            print("Hiba: A RAG chunks és a cleaned_rag_chunks is üres!")
-            return []
-        # Tisztítás
+        if not pretty_print:
+            return chunks
 
-        clean_str = str(flow_output_string)
-        clean_str = clean_str.replace("│", "")
-        clean_str = re.sub(r"```(?:json)?", "", clean_str, flags=re.IGNORECASE)
-        clean_str = re.sub(r"```", "", clean_str)
-        clean_str = clean_str.strip()
+        lines = []
 
-        #JSON parse
+        for question in chunks.sub_questions:
+            for i, chunk in enumerate(question.results, start=1):
+                lines.append(f"Törvény: {chunk.law}")
+                # lines.append(f"Jogszabályhely: {chunk.article}")
+                lines.append("")
+                lines.append(chunk.raw_text.strip() if chunk.raw_text else "(Nincs szöveges tartalom)")
+                lines.append("-" * 60)
 
-        parsed = None
-        try:
-            parsed = json.loads(clean_str)
-        except json.JSONDecodeError as e:
-            print(f"JSON parse sikertelen: {e}")
-            match = re.search(r"\[\s*\{.*\}\s*\]", clean_str, re.DOTALL)
-
-            if match:
-                try:
-                    parsed = json.loads(match.group(0))
-                except json.JSONDecodeError as e2:
-                    print(f"JSON tömb parse is sikertelen: {e2}")
-
-        #Ha sikerült JSON-t parseolni
-
-        if parsed is not None:
-            extracted_chunks_list = []
-
-            def process_result(res):
-                if not isinstance(res, dict):
-                    return
-
-                raw_text = str(res.get("raw_text", "") or "").strip()
-                quote = str(res.get("quote", "") or "").strip()
-
-                text_alt = (str(res.get("text", "") or "").strip() or str(res.get("content", "") or "").strip())
-                final_text = raw_text or quote or text_alt
-
-                if not final_text:
-                    return
-
-                source = (str(res.get("source", "") or "").strip() or str(res.get("law", "") or "").strip() or "RAG")
-                article = (str(res.get("article", "") or "").strip() or str(res.get("page", "") or "").strip())
-
-                if article:
-                    header = f"[{source} - {article}]"
-                else:
-                    header = f"[{source}]"
-
-                extracted_chunks_list.append(
-                    f"{header}: {final_text}"
-                )
-
-            def walk(obj):
-                if isinstance(obj, dict):
-                    if any(key in obj for key in ["raw_text", "quote", "text", "content"]):
-                        process_result(obj)
-                        return
-                    for value in obj.values():
-                        walk(value)
-                elif isinstance(obj, list):
-                    for item in obj:
-                        walk(item)
-
-            walk(parsed)
-
-            if extracted_chunks_list:
-                return extracted_chunks_list
-
-        # Fallbacl ha a JSON használhatatlan
-
-        raw_fallback = self.state.get("rag_chunks", "")
-
-        if raw_fallback:
-            clean_raw = str(raw_fallback)
-            clean_raw = re.sub(
-                r"```(?:json)?",
-                "",
-                clean_raw,
-                flags=re.IGNORECASE
-            )
-
-            clean_raw = re.sub(r"```", "", clean_raw)
-            clean_raw = clean_raw.strip()
-
-            fallback_lines = [
-                line.strip()
-                for line in clean_raw.split("\n")
-                if line.strip() and not line.strip().startswith("{") and not line.strip().startswith("}")
-            ]
-            if fallback_lines:
-                return ["\n".join(fallback_lines)]
-
-        return []
+        return "\n".join(lines)
 
     def get_verifier_counter(self):
         return self.state.get("verifier_counter")
@@ -224,7 +141,7 @@ class JogiFlow(Flow):
 
         if "HIBA ÉSZLELVE!" in self.state["verifier_feedback"]:
             #return "javitas"
-            return "complete"
+            return "complete    "
         elif "SIKER, ELLENŐZÉS BEFEJEZVE" in self.state["verifier_feedback"]:
             return "complete" # Ha a verifier jóváhagyja
         else:
@@ -319,7 +236,7 @@ class JogiFlow(Flow):
             "UserID": "U_1",
             "Timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "Question": self.state["inputs"]["topic"],
-            "Chunks": self.get_chunks(),
+            "Chunks": self.get_chunks(pretty_print=True),
             "Answer": self.state["final_answer"],
             "Runtime": time.perf_counter() - self.start_time,
             "Total_Tokens": self.state["total_tokens"],
@@ -328,8 +245,8 @@ class JogiFlow(Flow):
             "Successful_Requests": self.state["successful_requests"],
             "Read_PDF": self.state["pdf_text"],
             "Agent1_Output": self.state["agent1_output"],
-            "Agent2_Output": self.state["rag_chunks"],
-            "Agent3_Output": self.state["cleaned_rag_chunks"],
+            "Agent2_Output": self.state["rag_chunks"].model_dump(mode="json"),
+            "Agent3_Output": self.state["cleaned_rag_chunks"].model_dump(mode="json"),
             "Agent5_Output": self.state["verifier_feedback"],
             "Verifier_Agent_Runs": self.state["verifier_counter"],
             "DeepAnalysis_Questions": self.state["inputs"]["da_questions"],
@@ -377,7 +294,7 @@ class JogiFlow(Flow):
                 "UserID": self.state["inputs"]["username"],
                 "Timestamp": now_str,
                 "Question": topic,
-                "Chunks": self.get_chunks(),
+                "Chunks": self.get_chunks(pretty_print=True),
                 "Answer": self.state["final_answer"],
                 "Runtime": time.perf_counter() - self.start_time,
                 "Total_Tokens": self.state["total_tokens"],
@@ -386,8 +303,8 @@ class JogiFlow(Flow):
                 "Successful_Requests": self.state["successful_requests"],
                 "Read_PDF": self.state["pdf_text"],
                 "Agent1_Output": self.state["agent1_output"],
-                "Agent2_Output": self.state["rag_chunks"],
-                "Agent3_Output": self.state["cleaned_rag_chunks"],
+                "Agent2_Output": self.state["rag_chunks"].model_dump(mode="json"),
+                "Agent3_Output": self.state["cleaned_rag_chunks"].model_dump(mode="json"),
                 "Agent5_Output": self.state["verifier_feedback"],
                 "Verifier_Agent_Runs": self.state["verifier_counter"],
                 "DeepAnalysis_Questions": self.state["inputs"]["da_questions"],
@@ -408,6 +325,8 @@ class JogiFlow(Flow):
         else:
             self.state["history"].append({"role": "Felhasználó", "content": self.state["inputs"]["topic"] + f"\n###Felhasználó kiegészítése: {self.state['inputs']['details']}"})
         self.state["history"].append({"role": "Asszisztens", "content": self.state["final_answer"]})
+
+        print("Felhasznált chunkok:\n" + self.get_chunks(pretty_print=True))
 
         try:
             self.save_log_fb()
