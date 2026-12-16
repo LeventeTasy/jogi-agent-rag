@@ -293,6 +293,7 @@ def query_rag(query_text: str, db: Chroma):
 
     formatted_context = ""
     chunks = ""
+    legal_chunks: list[LegalChunk] = []
 
     for item in expanded_chunks.values():
         if isinstance(item, Document):
@@ -309,11 +310,6 @@ def query_rag(query_text: str, db: Chroma):
         chunk_number = meta.get("chunk_number", "N/A")
 
         #clean_content = (content[:1500] + "... [vágva a stabilitásért]" if len(content) > 1500 else content)
-
-        header = (f"[Törvény: {law} | Hely: {sid} | Chunk: {chunk_number} | Oldal: {page} | Forrásfájl: {src}]")
-        formatted_context += (f"{header}\n{content}\n\n---\n\n")
-        chunks += (f"[{src} - {sid} - Chunk {chunk_number}]: {content}\n\n")
-
         chunk_key = (meta.get("source"), meta.get("chunk_number"))
 
         distance = retrieved_distances.get(chunk_key)
@@ -325,11 +321,14 @@ def query_rag(query_text: str, db: Chroma):
             if distance is not None:
                 distance_origin = "context_parent"
 
-        legal_chunk = LegalChunk(
-            source = src, law=law, page=page,article=sid,raw_text=content,
-            distance=distance, distance_origin=distance_origin)
+        chunk_id = meta.get("id") or f"{src}:{chunk_number}"
+        header = (f"[Törvény: {law} | Hely: {sid} | Chunk: {chunk_number} | ChunkID: {chunk_id}| Oldal: {page} | Forrásfájl: {src} | Distance: {distance} | DistanceOrigin: {distance_origin}]")
+        formatted_context += (f"{header}\n{content}\n\n---\n\n")
+        chunks += (f"[Forrás: {src} | Jogszabályhely: {sid} | Chunk: {chunk_number} | ChunkID: {chunk_id} | Distance: {distance} | DistanceOrigin: {distance_origin}]\n {content}\n\n")
 
-    return formatted_context, source_list, chunks, legal_chunk
+        legal_chunks.append(LegalChunk(source = src, law=law, page=page,article=sid,raw_text=content, distance=distance, distance_origin=distance_origin))
+
+    return formatted_context, source_list, chunks, legal_chunks
 
 
 def build_rag():

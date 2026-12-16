@@ -121,7 +121,7 @@ for index, row in df.iterrows():
         elapsed_time = time.perf_counter() - start_time
 
         print(answer+"\n\n")
-        chunks_list = flow.get_chunks()
+        chunks_list = flow.get_chunks(pretty_print=True)
         a_chunk_string = "\n\n".join(chunks_list)
 
         verifier_retries = flow.get_verifier_counter()

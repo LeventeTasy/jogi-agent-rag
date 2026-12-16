@@ -1,19 +1,18 @@
 # JOGI SZAKVÉLEMÉNY: szantofold.pdf
 
 ### RÖVID VÁLASZ
-**Feltételesen kötelező.** Az elővásárlási jog gyakorlása és a szerződés érvényesülése a Polgári Törvénykönyv (Ptk.) szerinti ajánlatközlési kötelezettség teljesítésén alapul.
+**Részben** tájékozott. A rendelkezésre álló források alapján a hatályos Ptk. szerinti általános elővásárlási jogok és az ingatlan-adásvétel alapvető alaki követelményei meghatározhatóak, ugyanakkor a szántóföldekre vonatkozó speciális földforgalmi eljárásrend részletei (kifüggesztés, hatósági jóváhagyás, területnagysági korlátok) a megadott forrásokból **nem állapíthatóak meg**.
 
 ### JOGI INDOKOLÁS
-A szántóföld értékesítése során az elővásárlási jog érvényesítése **szigorú szabályokhoz** kötött. A tulajdonos harmadik féltől érkező vételi ajánlat esetén **köteles** az ajánlatot annak teljes terjedelemben történő közlésével az elővásárlásra jogosult tudomására hozni (Ptk. 6:222. § (1) bek.).
+A mezőgazdasági művelés alatt álló szántóföldek értékesítése kapcsán irányadó általános szabályokat a Polgári Törvénykönyv rögzíti. Az **elővásárlási jog** vonatkozásában a Ptk. 6:221. § (1) bekezdése kimondja, hogy az elővásárlásra jogosult a harmadik személytől származó ajánlat esetén, az abban rögzített feltételekkel **megelőzheti** a vevőt. A Ptk. 5:81. § (1) bekezdése alapján a **tulajdonostársakat** szintén elővásárlási jog illeti meg, azonban a 5:81. § (4) bekezdése kifejezetten rögzíti, hogy a külön jogszabályban biztosított elővásárlási jog **megelőzi** a tulajdonostársak jogát.
 
-Az ajánlati kötöttség tekintetében a jogalkotó előírja, hogy az eladó az ajánlatot nem határozhatja meg a szerződés általános szabályainál **rövidebb időtartamban** (Ptk. 6:222. § (2) bek.). Amennyiben a jogosult az ajánlati kötöttség ideje alatt elfogadó nyilatkozatot tesz, a szerződés a felek között **automatikusan létrejön** (Ptk. 6:222. § (4) bek.).
+Az adásvételi szerződés **alaki követelményeit** illetően a Ptk. 6:215. § (2) bekezdése egyértelműen meghatározza, hogy amennyiben a szerződés tárgya ingatlan – ideértve a szántóföldet is –, a szerződést **írásba kell foglalni**.
 
-Abban az esetben, ha a jogosult nem nyilatkozik a megadott időn belül, a tulajdonos **jogosulttá válik** a dolog értékesítésére az eredeti ajánlatnak megfelelő, vagy az eladó számára **kedvezőbb feltételekkel** (Ptk. 6:222. § (3) bek.). Több azonos rangsorú jogosult esetén a tulajdonos **tájékoztatási kötelezettséggel** tartozik, biztosítva a nyilatkozat visszavonásának lehetőségét a törvényben meghatározott határidőn belül (Ptk. 6:222. § (5) bek.).
+A szántóföldek megszerzésére vonatkozó speciális jogszabályi tilalmak vagy korlátozások kijátszását a Btk. 349. § (1) bekezdése **szankcionálja**. Ezen jogszabályhely deduktív módon arra utal, hogy a mező- és erdőgazdasági hasznosítású földek megszerzése jogszabályi **korlátozások alá esik**, azonban ezen korlátozások konkrét mibenléte, a hatósági jóváhagyás eljárási rendje, valamint a kifüggesztés kötelező részletszabályai a rendelkezésre bocsátott dokumentumokból nem vezethetőek le.
 
-### JOGSZABÁLYI HIVATKOZÁSOK
-* **Polgári Törvénykönyv (Ptk.)**: 6:222. § (1), (2), (3), (4) és (5) bekezdés; 5:81. § (1) és (4) bekezdés.
+### JOGSZABÁLYI HIVATKOZÁSOK - 
+**Polgári Törvénykönyv (Ptk.)** [6:221. § (1) bekezdés], [6:222. §], [5:81. § (1) és (4) bekezdés], [6:215. § (2) bekezdés]
+**Büntető Törvénykönyv (Btk.)** [349. § (1) bekezdés]
 
-### KOCKÁZATI TÉNYEZŐK ÉS KIVÉTELEK
-* **Rendkívüli körülmény**: Nem terheli a tulajdonost az ajánlatközlési kötelezettség, ha annak teljesítése a jogosult tartózkodási helye vagy más **elháríthatatlan körülmény** miatt rendkívüli nehézséggel járna (Ptk. 6:222. § (1) bek.).
-* **Jóhiszeműség**: Ingatlan-nyilvántartáson kívüli résztulajdonosok esetén a közlési kötelezettség elmulasztása nem érinti a **jóhiszemű szerzőt** (Ptk. 5:81. § (2) bek.).
-* **Rangsor-elsőbbség**: A külön jogszabályban biztosított elővásárlási jog **megelőzi** a Ptk. alapján fennálló tulajdonostársi elővásárlási jogot (Ptk. 5:81. § (4) bek.).
+### KOCKÁZATI TÉNYEZŐK ÉS KIVÉTELEK 
+A Btk. 349. § (4) bekezdése alapján a jogszabályi korlátozások kijátszása esetén az elkövető büntetése **korlátlanul enyhíthető**, amennyiben a bűncselekményt a hatósági tudomásszerzést megelőzően önként bejelenti. A Ptk. 6:222. § (1) bekezdése szerint az ajánlatközlési kötelezettség alól **kivételt képez**, ha annak teljesítése a jogosult tartózkodási helye vagy más körülmény miatt rendkívüli nehézséggel vagy számottevő késedelemmel járna. Az ingatlan-nyilvántartáson kívüli résztulajdonosok esetén a közlési kötelezettség elmulasztása **nem feltétlenül** vonja maga után a jogkövetkezményeket a jóhiszeműen eljáró jogszerzővel szemben (Ptk. 5:81. § (2) bekezdés). További kockázat, hogy a részletes földforgalmi eljárásjogi szabályok hiánya miatt a jelen szakvélemény a mezőgazdasági földekre vonatkozó speciális jogszabályokat (pl. Földforgalmi törvény) nem tartalmazza, így azok figyelmen kívül hagyása **jogi mulasztást** eredményezhet.

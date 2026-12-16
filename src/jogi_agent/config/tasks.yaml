@@ -90,17 +90,20 @@ jogszabalyi_megalapozottsag_feladat:
       11. Őrizd meg az eredeti rész-kérdések sorszámát és szövegét, hogy a validált találatok később is visszakapcsolhatók legyenek az eredeti kutatási feladathoz.
 
   expected_output: >
-      Egy LegalGroundingOutput típusú strukturált, jogszabályilag validált eredmény.
-
-      Minden rész-kérdéshez tartozzon egy GroundedSubquestion objektum, amely tartalmazza:
-      - Az eredeti rész-kérdés sorszámát és szövegét.
-      - A jogszabályi megalapozottság státuszát.
-      - A hozzá tartozó releváns, validált forrástalálatokat.
-      - Az előző ágenstől kapott RAG Tool Chunk azonosítóját.
-
-      Minden validált forrástalálat tartalmazza a szó szerinti jogszabályi idézeteket, a pontosított jogszabályi hivatkozást, valamint az eredeti forrásmetaadatokat és a teljes, változatlan raw_text mezőt.
-      Kizárólag ténylegesen alátámasztható jogszabályi rendelkezéseket emelj át a validált találatok közé.
-
+    Egy LegalGroundingOutput típusú strukturált eredmény.
+    
+    Minden rész-kérdéshez tartozzon egy GroundedSubquestion objektum, amely tartalmazza:
+    - Az eredeti rész-kérdés sorszámát és szövegét.
+    - A grounding státuszát.
+    - A kiválasztott találatokat.
+    
+    Minden GroundingSelection tartalmazza:
+    - Az eredeti RAG Tool chunk_id azonosítóját.
+    - A raw_text mezőből szó szerint kiválasztott idézeteket.
+    - A pontosított jogszabályi hivatkozást.
+    
+    Az eredeti chunk metaadatait (source, law, page, raw_text, distance) ne generáld újra és ne módosítsd.
+    Ezeket a Python kód az eredeti kutatási eredményből kapcsolja vissza a chunk_id alapján.
   agent: jogi_grounding_verifier
 
 

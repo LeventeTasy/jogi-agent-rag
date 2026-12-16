@@ -25,7 +25,7 @@ class RagChunk(BaseModel):
     page: int | str = Field(description="A forrásdokumentumban szereplő oldalszám")
     article: str = Field(description="A jogszabályi szakasz vagy cikk azonosítója")
     raw_text: str = Field(description="A teljes, változtatás nélkül kinyert szövegblokk")
-    distance: float = Field(description="A vektoros keresés által visszaadott távolságérték")
+    distance: float | None = Field(description="A vektoros keresés által visszaadott távolságérték")
 
 class ResearchSubquestion(BaseModel):
     """Egy rész-kérdéshez tartozó kutatási eredmények."""
@@ -70,7 +70,7 @@ class GroundedSubquestion(BaseModel):
 
     results: List[GroundingSelection] = Field(
         default_factory=list,
-        description="A A kiválasztott és validálandó jogszabályi találatok")
+        description="A kiválasztott és validálandó jogszabályi találatok")
 
 class LegalGroundingOutput(BaseModel):
     """A jogszabályi grounding teljes strukturált kimenete."""
@@ -78,13 +78,6 @@ class LegalGroundingOutput(BaseModel):
     results: List[GroundedSubquestion] = Field(
         min_length=1,
         description="A validált eredmények rész-kérdésenként csoportosítva")
-
-class GroundedRagOutput(RagChunk):
-    """A végleges, jogilag validált forrástalálat."""
-
-    quote: List[str] = Field(
-        min_length=1,
-        description="A raw_text mezőből szó szerint, karakterpontosan kiválasztott releváns jogszabályi mondatok")
 
 @CrewBase
 class JogiAgent():
@@ -180,7 +173,7 @@ class JogiAgent():
         return Task(
             config=self.tasks_config['jogszabalyi_megalapozottsag_feladat'], # type: ignore[index]
             output_file='report.md',
-            output_pydantic=GroundingSelection
+            output_pydantic=LegalGroundingOutput
         )
 
     @task
