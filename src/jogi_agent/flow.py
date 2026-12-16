@@ -326,7 +326,7 @@ class JogiFlow(Flow):
             self.state["history"].append({"role": "Felhasználó", "content": self.state["inputs"]["topic"] + f"\n###Felhasználó kiegészítése: {self.state['inputs']['details']}"})
         self.state["history"].append({"role": "Asszisztens", "content": self.state["final_answer"]})
 
-        print("Felhasznált chunkok:\n" + self.get_chunks(pretty_print=True))
+        # print("Felhasznált chunkok:\n" + self.get_chunks(pretty_print=True))
 
         try:
             self.save_log_fb()
