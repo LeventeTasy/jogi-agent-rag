@@ -151,7 +151,7 @@ def evaluate_multi_agent_system(input_text, actual_output, retrieval_context, gr
             "Contextual_Recall": contextual_recall.score,
             "Contextual_Recall_Reason": contextual_recall.reason,
             "Legal_Correctness": legal_correctness.score,
-            "Legal_Correctness_Reason": legal_correctness.score
+            "Legal_Correctness_Reason": legal_correctness.reason
         }
 
     return results
@@ -161,7 +161,7 @@ if __name__ == "__main__":
     BASE_DIR = Path(__file__).resolve().parent
     PATH = BASE_DIR.parent / "results" / "csv" / "jogikerdesek.csv"
 
-    limit = 25
+    limit = 250
     ind = 0
 
     if os.path.exists(PATH):
