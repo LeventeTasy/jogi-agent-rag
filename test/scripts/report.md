@@ -1,22 +1,20 @@
-# JOGI SZAKVÉLEMÉNY: Megszüntethető-e a vállalkozás hátralék esetén is?
+# JOGI SZAKVÉLEMÉNY: Megtagadható-e az ítélet megismerése a tanú számára, ha tárgyalás mellőzésével született a határozat?
 
 ### RÖVID VÁLASZ
-**Igen**, az egyéni vállalkozói tevékenység a fennálló adótartozás mellett is **megszüntethető**.
+A rendelkezésre bocsátott dokumentáció alapján a kérdéskörben **nem állapítható meg** jogi megfelelőség, mivel a validált forrásadatok kizárólag a Büntető Törvénykönyv (Btk.) tényállásait tartalmazzák, a Büntetőeljárásról szóló törvény (Be.) releváns rendelkezéseit nem. Ennek megfelelően a betekintési jog fennállása **nem igazolható**.
 
 ### JOGI INDOKOLÁS
-Az egyéni vállalkozói tevékenység megszüntetése az adózó döntési jogkörébe tartozik, a fennálló adótartozás ténye a tevékenység megszüntetésének **jogi akadályát** nem képezi. A tevékenység megszüntetése nem mentesít az adótartozás megfizetése alól, mivel a magánszemély a tartozásért a **teljes vagyonával** felel.
+A vizsgált kérdésfelvetés a büntetőeljárási jogi pozíciók, konkrétan a tanú iratbetekintési jogának értelmezésére irányul a Be. 100. § (1) bekezdés c) pontja összefüggésében. A rendelkezésre bocsátott adatbázis azonban **hiányos**.
 
-Az **SZJA törvény 49/B. § (2) bekezdése** rögzíti, hogy az egyéni vállalkozói jogállás megszűnését követően is rendezni kell az adókötelezettségeket, különösen a megszűnés adóévéről szóló adóbevallás benyújtásával. A tevékenység befejezése tehát nem szünteti meg az adóhatósági végrehajtási eljárást, mivel az adótartozás az adózó magánszemély (mint természetes személy) **fizetési kötelezettsége** marad.
-
-A végrehajtás során a hatóság kizárólag az **adós tulajdonában** álló vagyontárgyakat jogosult lefoglalni. A **Polgári Törvénykönyv 5:36. § (1) bekezdése** alapján a tulajdonos követelheti a jogellenes beavatkozás megszüntetését. Amennyiben a NAV olyan ingóságot foglalna le, amely nem az adós tulajdona, a tulajdonos a dolog kiadása iránti igényét (tulajdonosi igényérvényesítés) jogosult jelezni a végrehajtó felé, bizonyítva a tulajdonjogot.
+1. A megadott források **kizárólag** a 2012. évi C. törvény (Btk.) szakaszait (272. §, 280. §, 281. §, 282. §) tartalmazzák, amelyek a hamis tanúzás, a hatósági tanúk kötelezettségei, a mentő körülmények elhallgatása és a bűnpártolás anyagi jogi tényállásait szabályozzák. 
+2. A büntetőeljárásról szóló 2017. évi XC. törvény (Be.) 100. §-ára vonatkozó szöveghelyek **hiányoznak** a forrásanyagból.
+3. Jogi szakvélemény a rendelkezésre bocsátott, validált forrásadatok hiányában **nem alapozható meg** a Be. 100. § (1) c) pontjának tartalmára, mivel a hatályos eljárásjogi szabályozás szövege nem áll rendelkezésre a levezetéshez.
+4. Mivel a jogszabályi szöveg nem szerepel a bemeneti listában, az eljárásjogi jogosultságok deduktív levezetése **lehetetlen**.
 
 ### JOGSZABÁLYI HIVATKOZÁSOK
-*   **SZJA törvény (1995. évi CXVII. törvény)** 49/B. § (2) bekezdés
-*   **Polgári Törvénykönyv (2013. évi V. törvény)** 5:36. § (1) bekezdés
+*   **Büntető Törvénykönyv (Btk.)** 272. §, 280. §, 281. §, 282. §. (Megjegyzés: A Be. 100. § a forráslistában nem szerepel, ezért annak alkalmazása szakértői szempontból **kizárt**.)
 
 ### KOCKÁZATI TÉNYEZŐK ÉS KIVÉTELEK
-A fenti tájékoztatás kockázati elemei az alábbiak:
-
-1.  **Végrehajtási kockázat:** Bár a jogszabály alapján csak az adós vagyontárgyai foglalhatóak le, a helyszíni eljárás során a végrehajtó vélelmezheti az adós tulajdonjogát az ingatlanban fellelhető ingóságokra. **Bizonyítási teher:** A harmadik személy (családtag) tulajdonjogát igazoló számlák, garancialevelek hiánya jelentős **bizonyítási nehézséget** okozhat a végrehajtás során.
-2.  **Részletfizetés:** A részletfizetési kérelem benyújtása nem feltétlenül eredményezi a végrehajtás felfüggesztését, amennyiben az adózó nem tudja igazolni a jövőbeli fizetési képességét.
-3.  **Kivétel:** A **Ptk. 5:41. §** szerinti hatósági árverés esetén a jóhiszemű harmadik személy tulajdonjogot szerezhet, ezért a tulajdonosnak a foglalás pillanatában, de legkésőbb a végrehajtási eljárás során határozottan fel kell lépnie a saját tulajdona védelmében. Nincs garancia arra, hogy a számlák hiánya esetén a végrehajtó azonnal elismeri a családtagok tulajdonjogát.
+*   **Adathiányos kockázat**: A forrásanyag **kizárólag** anyagi jogi (Btk.) rendelkezéseket tartalmaz, ezért az eljárásjogi (Be.) kérdés megválaszolása **bizonyíthatatlan**.
+*   **Interpretációs korlát**: Az abszolút kijelentések kerülendők, mivel a hivatkozott jogszabályhelyek szövegének hiánya miatt **nem állapítható meg** a tanú iratbetekintési jogának köre vagy annak esetleges korlátozása.
+*   **Kockázatkezelési javaslat**: A szakvélemény kiegészítése a Be. 100. §-ra vonatkozó hitelesített jogszabályszöveggel **szükséges**.
