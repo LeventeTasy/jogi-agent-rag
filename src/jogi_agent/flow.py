@@ -314,7 +314,7 @@ class JogiFlow(Flow):
         )
 
 
-    @listen(or_(correction, "complete"))
+    @listen(or_(correction, "complete", warning_undecidable))
     def finish_flow(self):
 
         if not isinstance(self.state.get("history"), list):

@@ -21,7 +21,7 @@ class RagChunk(BaseModel):
 
     chunk_id: str = Field(description="A vektoradatbázis által visszaadott chunk azonosítója")
     source: str = Field(description="A forrásfájl neve")
-    law: str = Field(description="A törvény pontos megnevezése")
+    law: str = Field(default="Ismeretlen törvény", description="A törvény pontos megnevezése")
     page: int | str = Field(description="A forrásdokumentumban szereplő oldalszám")
     article: str = Field(description="A jogszabályi szakasz vagy cikk azonosítója")
     raw_text: str = Field(description="A teljes, változtatás nélkül kinyert szövegblokk")
@@ -30,7 +30,7 @@ class RagChunk(BaseModel):
 class ResearchSubquestion(BaseModel):
     """Egy rész-kérdéshez tartozó kutatási eredmények."""
 
-    sub_question_index: int = Field(description="A rész-kérdés sorszáma")
+    sub_question_index: int = 0 # A rész-kérdés sorszáma
     sub_question: str = Field(description="A Jogi Stratéga által megadott rész-kérdés")
     results: List[RagChunk] = Field(min_length=1, description="A rész-kérdéshez tartozó külön keresési találatok")
 
@@ -41,6 +41,12 @@ class LegalResearchOutput(BaseModel):
     sub_questions: List[ResearchSubquestion] = Field(
         min_length=1,
         description="A rész-kérdések és az azokhoz tartozó kutatási eredmények")
+
+    @model_validator(mode="after")
+    def fill_indexes(self):
+        for i, sq in enumerate(self.sub_questions, start=1):
+            sq.sub_question_index = i
+        return self
 
 class GroundingSelection(BaseModel):
     """A verifier által kiválasztott jogszabályi bizonyíték."""

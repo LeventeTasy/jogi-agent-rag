@@ -27,7 +27,8 @@ BASE_URL = os.getenv("BASE_URL")
 is_ground_truth = True
 
 
-def evaluate_multi_agent_system(input_text, actual_output, retrieval_context, ground_truth: str):
+def evaluate_multi_agent_system(input_text, actual_output, retrieval_context, ground_truth: str | None = None):
+    global is_ground_truth
     """
     MODEL_NAME = "gemini-flash-lite-latest"
 
@@ -50,7 +51,7 @@ def evaluate_multi_agent_system(input_text, actual_output, retrieval_context, gr
     answer_relevancy = AnswerRelevancyMetric(threshold=0.5, model=model)
     context_relevancy = ContextualRelevancyMetric(threshold=0.5, model=model)
 
-    if ground_truth:
+    if is_ground_truth:
         contextual_recall = ContextualRecallMetric(threshold=0.5, model=model)
         legal_correctness = GEval(
             name="Legal Correctness",
@@ -79,7 +80,7 @@ def evaluate_multi_agent_system(input_text, actual_output, retrieval_context, gr
     )"""
 
     try:
-        if not ground_truth:
+        if not is_ground_truth:
             test_case = LLMTestCase(
                 input=input_text,
                 actual_output=actual_output,
@@ -148,7 +149,9 @@ def evaluate_multi_agent_system(input_text, actual_output, retrieval_context, gr
             "Context_Relevancy": context_relevancy.score,
             "Context_Relevancy_Reason": context_relevancy.reason,
             "Contextual_Recall": contextual_recall.score,
-            "Legal_Correctness": legal_correctness.score
+            "Contextual_Recall_Reason": contextual_recall.reason,
+            "Legal_Correctness": legal_correctness.score,
+            "Legal_Correctness_Reason": legal_correctness.score
         }
 
     return results
@@ -170,17 +173,16 @@ if __name__ == "__main__":
                 break
 
             if not is_ground_truth:
-                jelenlegi_valasz = row['Valasz']
                 agent_output = row['Valasz']
+                ground_truth = None
             else:
-                jelenlegi_valasz = row['Valasz_Agent']
                 agent_output = row['Valasz_Agent']
+                ground_truth = row['Valasz']
 
-            jelenlegi_valasz = row['Valasz_Agent']
             jelenlegi_achunk = row['A_chunk']
             faithfulness = row['Faithfulness']
 
-            valasz_ures = pd.isna(jelenlegi_valasz) or str(jelenlegi_valasz).strip() == ""
+            valasz_ures = pd.isna(agent_output) or str(agent_output).strip() == ""
             achunk_ures = pd.isna(jelenlegi_achunk) or str(jelenlegi_achunk).strip() == ""
             faithfulness_ures = pd.isna(faithfulness) or str(faithfulness).strip() == ""
 
@@ -198,8 +200,7 @@ if __name__ == "__main__":
             print("-" * 30)
             print(f"{index}: Kérdés feldolgozása: {input_q}")
 
-
-            eredmenyek = evaluate_multi_agent_system(input_q,agent_output,retrieved_rag_chunks)
+            eredmenyek = evaluate_multi_agent_system(input_q,agent_output,retrieved_rag_chunks, ground_truth)
 
             for key in eredmenyek.keys():
                 df.at[index, key] = eredmenyek[key]

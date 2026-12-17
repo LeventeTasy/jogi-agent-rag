@@ -1,20 +1,19 @@
 # JOGI SZAKVÉLEMÉNY: Megtagadható-e az ítélet megismerése a tanú számára, ha tárgyalás mellőzésével született a határozat?
 
 ### RÖVID VÁLASZ
-A rendelkezésre bocsátott dokumentáció alapján a kérdéskörben **nem állapítható meg** jogi megfelelőség, mivel a validált forrásadatok kizárólag a Büntető Törvénykönyv (Btk.) tényállásait tartalmazzák, a Büntetőeljárásról szóló törvény (Be.) releváns rendelkezéseit nem. Ennek megfelelően a betekintési jog fennállása **nem igazolható**.
+**Nem állapítható meg.** A rendelkezésre bocsátott jogszabályi források alapján a kérdéskörre vonatkozóan **nincs hatályos szabályozás**, így a tanú iratbetekintési jogáról szóló döntés megalapozottsága a jelen dokumentációval nem ítélhető meg.
 
 ### JOGI INDOKOLÁS
-A vizsgált kérdésfelvetés a büntetőeljárási jogi pozíciók, konkrétan a tanú iratbetekintési jogának értelmezésére irányul a Be. 100. § (1) bekezdés c) pontja összefüggésében. A rendelkezésre bocsátott adatbázis azonban **hiányos**.
+A vizsgált jogszabályi háttér (Büntető Törvénykönyv) kizárólag a büntetőjogi szankciókkal, a mentesítési szabályokkal, valamint a tanúi vallomástételi és titoktartási kötelezettségekkel foglalkozik. A **Btk. 100. §**-a a büntetett előélethez fűződő hátrányok alóli mentesülés időpontjait határozza meg, így az **tévesen hivatkozott alap** az iratbetekintési jogok korlátozásához.
 
-1. A megadott források **kizárólag** a 2012. évi C. törvény (Btk.) szakaszait (272. §, 280. §, 281. §, 282. §) tartalmazzák, amelyek a hamis tanúzás, a hatósági tanúk kötelezettségei, a mentő körülmények elhallgatása és a bűnpártolás anyagi jogi tényállásait szabályozzák. 
-2. A büntetőeljárásról szóló 2017. évi XC. törvény (Be.) 100. §-ára vonatkozó szöveghelyek **hiányoznak** a forrásanyagból.
-3. Jogi szakvélemény a rendelkezésre bocsátott, validált forrásadatok hiányában **nem alapozható meg** a Be. 100. § (1) c) pontjának tartalmára, mivel a hatályos eljárásjogi szabályozás szövege nem áll rendelkezésre a levezetéshez.
-4. Mivel a jogszabályi szöveg nem szerepel a bemeneti listában, az eljárásjogi jogosultságok deduktív levezetése **lehetetlen**.
+A rendelkezésre bocsátott források között a büntetőeljárásról szóló törvény (Be.) szövegezése nem szerepel, amely pedig a büntetőeljárási iratokhoz való hozzáférés szabályait tartalmazná. Mivel a **tanú eljárásjogi pozíciója** az iratbetekintés tekintetében a jelen dokumentációból nem vezethető le, a bírói hivatkozás jogszerűsége vagy jogellenessége **nem igazolható**. A Ptk. 3:195. §-a pedig kizárólag gazdasági társaságok tagjainak iratbetekintési jogát szabályozza, így a büntetőeljárási környezetben **nem alkalmazható**.
 
 ### JOGSZABÁLYI HIVATKOZÁSOK
-*   **Büntető Törvénykönyv (Btk.)** 272. §, 280. §, 281. §, 282. §. (Megjegyzés: A Be. 100. § a forráslistában nem szerepel, ezért annak alkalmazása szakértői szempontból **kizárt**.)
+*   **Büntető Törvénykönyv (Btk.)**: 100. § (1)-(3) bekezdés [A mentesítés szabályai]
+*   **Büntető Törvénykönyv (Btk.)**: 277. § [Tanú vallomástételi kötelezettsége]
+*   **Büntető Törvénykönyv (Btk.)**: 280. § [Titoktartási kötelezettség]
 
 ### KOCKÁZATI TÉNYEZŐK ÉS KIVÉTELEK
-*   **Adathiányos kockázat**: A forrásanyag **kizárólag** anyagi jogi (Btk.) rendelkezéseket tartalmaz, ezért az eljárásjogi (Be.) kérdés megválaszolása **bizonyíthatatlan**.
-*   **Interpretációs korlát**: Az abszolút kijelentések kerülendők, mivel a hivatkozott jogszabályhelyek szövegének hiánya miatt **nem állapítható meg** a tanú iratbetekintési jogának köre vagy annak esetleges korlátozása.
-*   **Kockázatkezelési javaslat**: A szakvélemény kiegészítése a Be. 100. §-ra vonatkozó hitelesített jogszabályszöveggel **szükséges**.
+*   **Forráshiány**: A büntetőeljárásról szóló 2017. évi XC. törvény hiánya miatt az eljárási jogok **nem definiálhatóak**.
+*   **Jogi bizonytalanság**: A bírói döntés alapjául megjelölt Be. 100. § (1) c) pontja és a Btk. 100. § (1) c) pontja közötti esetleges **tartalmi eltérés** a források hiányossága okán nem tisztázható.
+*   **Interpretációs kockázat**: A tanú iratbetekintési joga kapcsán tett bármely kijelentés **forrásidegen** és megalapozatlan lenne.

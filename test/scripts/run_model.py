@@ -89,7 +89,7 @@ for index, row in df.iterrows():
     if ind >= limit:
         break
 
-    jelenlegi_valasz = row['Valasz']
+    jelenlegi_valasz = row['Valasz_Agent']
     jelenlegi_achunk = row['A_chunk']
 
     valasz_ures = pd.isna(jelenlegi_valasz) or str(jelenlegi_valasz).strip() == ""
