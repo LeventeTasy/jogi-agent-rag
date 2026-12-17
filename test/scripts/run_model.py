@@ -34,6 +34,8 @@ AGENT_COLUMNS = [
     "Faithfulness",
     "Answer_Relevancy",
     "Context_Relevancy",
+    "Contextual_Recall", #!
+    "Legal_Correctness", #!
     "Verifier_Agent_Runs",
     "Runtime",
     "Question_ID",

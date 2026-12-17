@@ -10,6 +10,7 @@ from deepeval.metrics import (
     SummarizationMetric,
     ToxicityMetric,
     BiasMetric,
+    ContextualRecallMetric,
     GEval
 )
 from dotenv import load_dotenv
@@ -23,8 +24,10 @@ load_dotenv()
 API_KEY = os.getenv("OPENAI_API_KEY")
 BASE_URL = os.getenv("BASE_URL")
 
+is_ground_truth = True
 
-def evaluate_multi_agent_system(input_text, actual_output, retrieval_context):
+
+def evaluate_multi_agent_system(input_text, actual_output, retrieval_context, ground_truth: str):
     """
     MODEL_NAME = "gemini-flash-lite-latest"
 
@@ -47,6 +50,25 @@ def evaluate_multi_agent_system(input_text, actual_output, retrieval_context):
     answer_relevancy = AnswerRelevancyMetric(threshold=0.5, model=model)
     context_relevancy = ContextualRelevancyMetric(threshold=0.5, model=model)
 
+    if ground_truth:
+        contextual_recall = ContextualRecallMetric(threshold=0.5, model=model)
+        legal_correctness = GEval(
+            name="Legal Correctness",
+            criteria=("Értékeld, hogy az actual_output jogilag ugyanarra a következtetésre jut-e, mint az expected_output szakértői válasz. A stílus, a hossz és a megfogalmazás eltérése nem hiba"),
+            evaluation_steps=[
+                "Azonosítsd a szakértői válasz fő jogi következtetését.",
+                "Ellenőrizd, hogy az actual_output ugyanazt a következtetést adja-e.",
+                "Ellenőrizd a lényeges feltételeket, kivételeket és határidőket.",
+                "Büntesd az ellentmondást a szakértői válasszal és a kitalált jogszabály-hivatkozást.",
+                "Ne büntesd a hosszabb, részletesebb magyarázatot, ha jogilag helyes.",],
+            evaluation_params=[
+                LLMTestCaseParams.INPUT,
+                LLMTestCaseParams.ACTUAL_OUTPUT,
+                LLMTestCaseParams.EXPECTED_OUTPUT,],
+            threshold=0.5,
+            model=model,
+        )
+
     """
     coherence = GEval(
         name="Coherence",
@@ -57,17 +79,25 @@ def evaluate_multi_agent_system(input_text, actual_output, retrieval_context):
     )"""
 
     try:
-        test_case = LLMTestCase(
-            input=input_text,
-            actual_output=actual_output,
-            retrieval_context=retrieval_context
-        )
+        if not ground_truth:
+            test_case = LLMTestCase(
+                input=input_text,
+                actual_output=actual_output,
+                retrieval_context=retrieval_context
+            )
+            metrics = [faithfulness, answer_relevancy, context_relevancy]
+            metric_names = ["Faithfulness", "Answer_Relevancy", "Context_Relevancy"]
 
-        metrics = [
-            faithfulness, answer_relevancy, context_relevancy
-        ]
+        else:
+            test_case = LLMTestCase(
+                input=input_text,
+                actual_output=actual_output,
+                retrieval_context=retrieval_context,
+                expected_output=ground_truth
+            )
 
-        metric_names = ["Faithfulness", "Answer_Relevancy", "Context_Relevancy"]
+            metrics = [faithfulness, answer_relevancy, context_relevancy, contextual_recall, legal_correctness]
+            metric_names = ["Faithfulness", "Answer_Relevancy", "Context_Relevancy", "Contextual_Recall", "Legal_Correctness"]
 
         for metric, metric_name in zip(metrics, metric_names):
             metric.measure(test_case)
@@ -100,56 +130,33 @@ def evaluate_multi_agent_system(input_text, actual_output, retrieval_context):
             except:
                 print("Hiba a kiiratásnál!")
 
-    results = {
+    if not ground_truth:
+        results = {
+                "Faithfulness": faithfulness.score,
+                "Faithfulness_Reason": faithfulness.reason,
+                "Answer_Relevancy": answer_relevancy.score,
+                "Answer_Relevancy_Reason": answer_relevancy.reason,
+                "Context_Relevancy": context_relevancy.score,
+                "Context_Relevancy_Reason": context_relevancy.reason,
+        }
+    else:
+        results = {
             "Faithfulness": faithfulness.score,
             "Faithfulness_Reason": faithfulness.reason,
             "Answer_Relevancy": answer_relevancy.score,
             "Answer_Relevancy_Reason": answer_relevancy.reason,
             "Context_Relevancy": context_relevancy.score,
             "Context_Relevancy_Reason": context_relevancy.reason,
-    }
+            "Contextual_Recall": contextual_recall.score,
+            "Legal_Correctness": legal_correctness.score
+        }
 
     return results
 
-AGENT_COLUMNS = [
-    "Torveny",
-    "Tipus",
-    "Kerdes",
-    "Q_chunk",
-    "A_chunk",
-    "Valasz",
-    "Faithfulness",
-    "Faithfulness_Reason",
-    "Answer_Relevancy",
-    "Answer_Relevancy_Reason",
-    "Context_Relevancy",
-    "Context_Relevancy_Reason",
-    "Verifier_Agent_Runs",
-    "Runtime",
-    "Question_ID",
-    "Timestamp",
-    "Total_Tokens", "Prompt_Tokens", "Completion_Tokens", "Successful_Requests"
-] # str, str, str, str, str, str, float, str, float, str, float, str, int, float, , str, str, int, int, int, int
-
-RAG_COLUMNS = [
-    "Torveny",
-    "Tipus",
-    "Kerdes",
-    "Q_chunk",
-    "A_chunk",
-    "Valasz",
-    "Faithfulness",
-    "Faithfulness_Reason",
-    "Answer_Relevancy",
-    "Answer_Relevancy_Reason",
-    "Context_Relevancy",
-    "Context_Relevancy_Reason",
-    "Runtime"
-] # str, str, str, str, str, str, float, str, float, str, float, str, float
 
 if __name__ == "__main__":
     BASE_DIR = Path(__file__).resolve().parent
-    PATH = BASE_DIR.parent / "results" / "csv" / "100_5_base.csv"
+    PATH = BASE_DIR.parent / "results" / "csv" / "jogikerdesek.csv"
 
     limit = 25
     ind = 0
@@ -162,24 +169,31 @@ if __name__ == "__main__":
             if ind >= limit:
                 break
 
-            jelenlegi_valasz = row['Valasz']
+            if not is_ground_truth:
+                jelenlegi_valasz = row['Valasz']
+                agent_output = row['Valasz']
+            else:
+                jelenlegi_valasz = row['Valasz_Agent']
+                agent_output = row['Valasz_Agent']
+
+            jelenlegi_valasz = row['Valasz_Agent']
             jelenlegi_achunk = row['A_chunk']
-            faithfulness_reason = row['Faithfulness_Reason']
+            faithfulness = row['Faithfulness']
 
             valasz_ures = pd.isna(jelenlegi_valasz) or str(jelenlegi_valasz).strip() == ""
             achunk_ures = pd.isna(jelenlegi_achunk) or str(jelenlegi_achunk).strip() == ""
-            faithfulness_reason_ures = pd.isna(faithfulness_reason) or str(faithfulness_reason).strip() == ""
+            faithfulness_ures = pd.isna(faithfulness) or str(faithfulness).strip() == ""
 
             if valasz_ures and achunk_ures:
                 print(f"Sor [{index}] még nincs megválaszolva, kihagyás.")
                 continue
 
-            if not faithfulness_reason_ures:
+            if not faithfulness_ures:
                 print(f"Sor [{index}] már ki van töltve, kihagyás.")
                 continue
 
             input_q = row['Kerdes']
-            agent_output = row['Valasz']
+
             retrieved_rag_chunks = [row["A_chunk"]]
             print("-" * 30)
             print(f"{index}: Kérdés feldolgozása: {input_q}")
